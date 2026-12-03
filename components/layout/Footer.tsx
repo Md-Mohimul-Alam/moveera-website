@@ -9,7 +9,6 @@ import {
 
 import {
   navigationLinks,
-  primaryCTA,
   siteConfig,
 } from "@/config/site";
 
@@ -17,49 +16,53 @@ export default function Footer() {
   const currentYear = 2026;
 
   return (
-    <footer className="bg-brand-navy text-white">
-      {/* Main footer */}
-      <div className="page-container py-16 md:py-20">
-        <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-4 lg:gap-10">
-          {/* Brand information */}
-          <div className="lg:col-span-2">
-            <Link href="/" className="inline-flex flex-col">
+    <footer className="bg-[#102F46] text-white">
+      <div className="page-container">
+        {/* Main footer */}
+        <div className="grid gap-12 border-b border-white/10 py-14 md:grid-cols-2 lg:grid-cols-[1.4fr_0.7fr_1fr] lg:gap-20 lg:py-16">
+
+          {/* Brand */}
+          <div>
+            <Link
+              href="/"
+              aria-label="MOVEERA Limited homepage"
+              className="inline-flex flex-col"
+            >
               <span className="font-heading text-3xl font-extrabold tracking-[0.12em]">
                 {siteConfig.shortName}
-                <span className="text-brand-gold">.</span>
+                <span className="text-[#B99559]">.</span>
               </span>
 
-              <span className="mt-1 text-[10px] font-medium uppercase tracking-[0.2em] text-slate-300">
+              <span className="mt-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-white/50">
                 Moving Business Beyond Borders
               </span>
             </Link>
 
-            <p className="mt-6 max-w-md text-sm leading-7 text-slate-300">
-              {siteConfig.description} We aim to make every business
-              movement simpler, more connected and more reliable.
+            <p className="mt-6 max-w-sm text-sm leading-8 text-white/60">
+              {siteConfig.description}
             </p>
 
             <Link
-              href={primaryCTA.href}
-              className="mt-7 inline-flex items-center gap-2 rounded-md bg-brand-gold px-5 py-3 text-sm font-semibold text-brand-navy transition-colors hover:bg-[#a9864c]"
+              href="/request-a-quote"
+              className="mt-7 inline-flex items-center gap-2 text-sm font-bold text-[#D7BC8B] transition-colors hover:text-white"
             >
-              {primaryCTA.label}
+              Request a Quote
               <ArrowUpRight size={17} />
             </Link>
           </div>
 
-          {/* Quick links */}
+          {/* Navigation */}
           <div>
-            <h3 className="font-heading text-base font-semibold">
-              Quick Links
+            <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-[#D7BC8B]">
+              Explore
             </h3>
 
-            <ul className="mt-6 space-y-4">
+            <ul className="mt-7 space-y-4">
               {navigationLinks.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="text-sm text-slate-300 transition-colors hover:text-brand-gold"
+                    className="inline-flex items-center gap-2 text-sm text-white/65 transition-colors hover:text-[#D7BC8B]"
                   >
                     {item.label}
                   </Link>
@@ -68,75 +71,92 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Contact information */}
+          {/* Contact */}
           <div>
-            <h3 className="font-heading text-base font-semibold">
-              Contact Information
+            <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-[#D7BC8B]">
+              Contact
             </h3>
 
-            <ul className="mt-6 space-y-5">
+            <ul className="mt-7 space-y-6">
               {siteConfig.contact.email && (
-                <li className="flex items-start gap-3">
+                <li className="flex items-start gap-4">
                   <Mail
                     size={18}
-                    className="mt-0.5 shrink-0 text-brand-gold"
+                    className="mt-1 shrink-0 text-[#B99559]"
                   />
-                  <a
-                    href={`mailto:${siteConfig.contact.email}`}
-                    className="break-all text-sm text-slate-300 transition-colors hover:text-white"
-                  >
-                    {siteConfig.contact.email}
-                  </a>
+                  <div>
+                    <p className="text-xs text-white/40">Email</p>
+                    <a
+                      href={`mailto:${siteConfig.contact.email}`}
+                      className="mt-1 block break-all text-sm text-white/75 hover:text-[#D7BC8B]"
+                    >
+                      {siteConfig.contact.email}
+                    </a>
+                  </div>
                 </li>
               )}
 
               {siteConfig.contact.phone && (
-                <li className="flex items-start gap-3">
+                <li className="flex items-start gap-4">
                   <Phone
                     size={18}
-                    className="mt-0.5 shrink-0 text-brand-gold"
+                    className="mt-1 shrink-0 text-[#B99559]"
                   />
-                  <a
-                    href={`tel:${siteConfig.contact.phone}`}
-                    className="text-sm text-slate-300 transition-colors hover:text-white"
-                  >
-                    {siteConfig.contact.phone}
-                  </a>
+                  <div>
+                    <p className="text-xs text-white/40">Phone</p>
+                    <a
+                      href={`tel:${siteConfig.contact.phone.replace(/[^\d+]/g, "")}`}
+                      className="mt-1 block text-sm text-white/75 hover:text-[#D7BC8B]"
+                    >
+                      {siteConfig.contact.phone}
+                    </a>
+                  </div>
                 </li>
               )}
 
               {siteConfig.contact.address && (
-                <li className="flex items-start gap-3">
+                <li className="flex items-start gap-4">
                   <MapPin
                     size={18}
-                    className="mt-0.5 shrink-0 text-brand-gold"
+                    className="mt-1 shrink-0 text-[#B99559]"
                   />
-                  <span className="text-sm leading-6 text-slate-300">
-                    {siteConfig.contact.address}
-                  </span>
+                  <div>
+                    <p className="text-xs text-white/40">Address</p>
+                    <p className="mt-1 text-sm leading-7 text-white/75">
+                      {siteConfig.contact.address}
+                    </p>
+                  </div>
                 </li>
               )}
 
               {!siteConfig.contact.email &&
                 !siteConfig.contact.phone &&
                 !siteConfig.contact.address && (
-                  <li className="text-sm leading-6 text-slate-400">
-                    Contact details will be added after confirmation.
+                  <li className="text-sm leading-7 text-white/50">
+                    Contact information will be updated after confirmation.
                   </li>
                 )}
             </ul>
           </div>
         </div>
-      </div>
 
-      {/* Copyright */}
-      <div className="border-t border-white/10">
-        <div className="page-container flex flex-col gap-3 py-6 text-center text-xs text-slate-400 sm:flex-row sm:items-center sm:justify-between sm:text-left">
-          <p>
+        {/* Bottom bar */}
+        <div className="flex flex-col gap-4 py-7 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-xs text-white/45">
             © {currentYear} {siteConfig.name}. All rights reserved.
           </p>
 
-          <p>Moving Business Beyond Borders.</p>
+          <p className="text-xs font-medium tracking-wide text-white/60">
+            Moving Business Beyond Borders.
+          </p>
+
+          <Link
+            href="/contact"
+            className="inline-flex items-center gap-2 text-xs font-semibold text-[#D7BC8B] transition-colors hover:text-white"
+          >
+            Get in Touch
+            <ArrowUpRight size={14} />
+          </Link>
         </div>
       </div>
     </footer>

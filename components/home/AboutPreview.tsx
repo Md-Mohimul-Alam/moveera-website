@@ -12,7 +12,7 @@ export default function AboutPreview() {
           <div className="relative">
             <div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-brand-light">
               <Image
-                src="/images/about/logistics-warehouse.png"
+                src="/images/about/warehouse-operations.jpg"
                 alt="Logistics and cargo handling operations"
                 fill
                 className="object-cover"
