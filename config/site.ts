@@ -1,4 +1,30 @@
 
+type SiteContact = {
+  email: string;
+  phone: string;
+  whatsapp: string;
+  address: string;
+};
+
+type SiteSocial = {
+  facebook: string;
+  linkedin: string;
+  instagram: string;
+};
+
+const contactDetails: SiteContact = {
+  email: "",
+  phone: "",
+  whatsapp: "",
+  address: "",
+};
+
+const socialLinks: SiteSocial = {
+  facebook: "",
+  linkedin: "",
+  instagram: "",
+};
+
 export const siteConfig = {
   name: "MOVEERA Limited",
   shortName: "MOVEERA",
@@ -16,18 +42,9 @@ export const siteConfig = {
     light: "#F4F6F8",
   },
 
-  contact: {
-    email: "",
-    phone: "",
-    whatsapp: "",
-    address: "",
-  },
+  contact: contactDetails,
 
-  social: {
-    facebook: "",
-    linkedin: "",
-    instagram: "",
-  },
+  social: socialLinks,
 } as const;
 
 export const navigationLinks = [
