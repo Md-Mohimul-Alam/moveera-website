@@ -1,3 +1,4 @@
+
 import type { Metadata, Viewport } from "next";
 import { Inter, Manrope } from "next/font/google";
 
@@ -7,18 +8,21 @@ import { siteConfig } from "@/config/site";
 
 import "./globals.css";
 
+// Inter font configuration
 const inter = Inter({
   variable: "--font-inter",
   subsets: ["latin"],
   display: "swap",
 });
 
+// Manrope font configuration
 const manrope = Manrope({
   variable: "--font-manrope",
   subsets: ["latin"],
   display: "swap",
 });
 
+// SEO Metadata
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
 
@@ -58,6 +62,7 @@ export const metadata: Metadata = {
   },
 };
 
+// Viewport configuration
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
@@ -68,14 +73,21 @@ interface RootLayoutProps {
   children: React.ReactNode;
 }
 
-export default function RootLayout({ children }: RootLayoutProps) {
+// Root Layout
+export default function RootLayout({
+  children,
+}: RootLayoutProps) {
   return (
     <html lang="en">
       <body
         className={`${inter.variable} ${manrope.variable} min-h-screen font-sans`}
       >
         <Navbar />
-        <main className="min-h-screen">{children}</main>
+
+        <main className="min-h-screen">
+          {children}
+        </main>
+
         <Footer />
       </body>
     </html>
