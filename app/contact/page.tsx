@@ -4,7 +4,6 @@ import Link from "next/link";
 import {
   ArrowRight,
   ArrowUpRight,
-  Facebook,
   Mail,
   MapPin,
   MessageCircle,
@@ -145,7 +144,15 @@ export default function ContactPage() {
                     className="group flex gap-4 rounded-xl border border-slate-200 bg-white p-5 transition-all hover:-translate-y-1 hover:border-[#B99559] hover:shadow-md"
                   >
                     <div className="flex size-12 shrink-0 items-center justify-center rounded-lg bg-[#153B56] text-[#B99559]">
-                      <Facebook size={21} />
+                      <svg
+                        viewBox="0 0 24 24"
+                        width="21"
+                        height="21"
+                        fill="currentColor"
+                        aria-hidden="true"
+                        >
+                        <path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.098 4.388 23.093 10.125 24v-8.437H7.078v-3.49h3.047V9.413c0-3.025 1.792-4.697 4.533-4.697 1.312 0 2.686.236 2.686.236v2.977h-1.513c-1.491 0-1.956.93-1.956 1.886v2.258h3.328l-.532 3.49h-2.796V24C19.612 23.093 24 18.098 24 12.073Z" />
+                        </svg>
                     </div>
 
                     <div>
