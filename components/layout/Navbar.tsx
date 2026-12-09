@@ -2,6 +2,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X, ArrowUpRight } from "lucide-react";
@@ -9,7 +10,6 @@ import { Menu, X, ArrowUpRight } from "lucide-react";
 import {
   navigationLinks,
   primaryCTA,
-  siteConfig,
 } from "@/config/site";
 
 export default function Navbar() {
@@ -27,24 +27,25 @@ export default function Navbar() {
     <header className="sticky top-0 z-50 w-full border-b border-slate-200/80 bg-white/95 backdrop-blur-xl">
       <div className="page-container">
         <div className="flex h-[76px] items-center justify-between gap-6 md:h-20">
-          {/* Brand */}
+
+          {/* Brand Logo */}
           <Link
             href="/"
             aria-label="MOVEERA Limited homepage"
-            className="group flex shrink-0 flex-col justify-center"
+            className="group flex shrink-0 items-center"
             onClick={closeMenu}
           >
-            <span className="font-heading text-2xl font-extrabold tracking-[0.12em] text-brand-navy transition-colors group-hover:text-[#204e6d]">
-              {siteConfig.shortName}
-              <span className="text-brand-gold">.</span>
-            </span>
-
-            <span className="mt-0.5 text-[9px] font-semibold uppercase tracking-[0.16em] text-slate-500">
-              Moving Business Beyond Borders
-            </span>
+            <Image
+              src="/images/brand/moveera-logo-horizontal.png"
+              alt="MOVEERA Limited - Moving Business Beyond Borders"
+              width={220}
+              height={70}
+              priority
+              className="h-auto w-[155px] object-contain transition-opacity group-hover:opacity-80 sm:w-[175px] md:w-[195px]"
+            />
           </Link>
 
-          {/* Desktop navigation */}
+          {/* Desktop Navigation */}
           <nav
             aria-label="Main navigation"
             className="hidden items-center gap-5 lg:flex xl:gap-7"
@@ -84,7 +85,7 @@ export default function Navbar() {
             <ArrowUpRight size={17} />
           </Link>
 
-          {/* Mobile menu button */}
+          {/* Mobile Menu Button */}
           <button
             type="button"
             aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
@@ -97,7 +98,7 @@ export default function Navbar() {
           </button>
         </div>
 
-        {/* Mobile navigation */}
+        {/* Mobile Navigation */}
         {isOpen && (
           <nav
             id="mobile-navigation"

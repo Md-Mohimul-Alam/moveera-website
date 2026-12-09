@@ -1,4 +1,5 @@
 
+import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowUpRight,
@@ -13,12 +14,13 @@ import {
 } from "@/config/site";
 
 export default function Footer() {
-  const currentYear = 2026;
+  const currentYear = new Date().getFullYear();
 
   return (
     <footer className="bg-[#102F46] text-white">
       <div className="page-container">
-        {/* Main footer */}
+
+        {/* Main Footer */}
         <div className="grid gap-12 border-b border-white/10 py-14 md:grid-cols-2 lg:grid-cols-[1.4fr_0.7fr_1fr] lg:gap-20 lg:py-16">
 
           {/* Brand */}
@@ -26,16 +28,15 @@ export default function Footer() {
             <Link
               href="/"
               aria-label="MOVEERA Limited homepage"
-              className="inline-flex flex-col"
+              className="inline-flex"
             >
-              <span className="font-heading text-3xl font-extrabold tracking-[0.12em]">
-                {siteConfig.shortName}
-                <span className="text-[#B99559]">.</span>
-              </span>
-
-              <span className="mt-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-white/50">
-                Moving Business Beyond Borders
-              </span>
+              <Image
+                src="/images/brand/moveera-logo-horizontal.png"
+                alt="MOVEERA Limited - Moving Business Beyond Borders"
+                width={240}
+                height={75}
+                className="h-auto w-[190px] object-contain sm:w-[210px]"
+              />
             </Link>
 
             <p className="mt-6 max-w-sm text-sm leading-8 text-white/60">
@@ -140,7 +141,7 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Bottom bar */}
+        {/* Bottom Bar */}
         <div className="flex flex-col gap-4 py-7 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-xs text-white/45">
             © {currentYear} {siteConfig.name}. All rights reserved.
