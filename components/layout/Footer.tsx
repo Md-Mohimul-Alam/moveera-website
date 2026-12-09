@@ -14,7 +14,8 @@ import {
 } from "@/config/site";
 
 export default function Footer() {
-  const currentYear = new Date().getFullYear();
+  // Fixed year to avoid Next.js 16 prerendering errors.
+  const currentYear = 2026;
 
   return (
     <footer className="bg-[#102F46] text-white">
@@ -85,8 +86,12 @@ export default function Footer() {
                     size={18}
                     className="mt-1 shrink-0 text-[#B99559]"
                   />
+
                   <div>
-                    <p className="text-xs text-white/40">Email</p>
+                    <p className="text-xs text-white/40">
+                      Email
+                    </p>
+
                     <a
                       href={`mailto:${siteConfig.contact.email}`}
                       className="mt-1 block break-all text-sm text-white/75 hover:text-[#D7BC8B]"
@@ -103,8 +108,12 @@ export default function Footer() {
                     size={18}
                     className="mt-1 shrink-0 text-[#B99559]"
                   />
+
                   <div>
-                    <p className="text-xs text-white/40">Phone</p>
+                    <p className="text-xs text-white/40">
+                      Phone
+                    </p>
+
                     <a
                       href={`tel:${siteConfig.contact.phone.replace(/[^\d+]/g, "")}`}
                       className="mt-1 block text-sm text-white/75 hover:text-[#D7BC8B]"
@@ -121,8 +130,12 @@ export default function Footer() {
                     size={18}
                     className="mt-1 shrink-0 text-[#B99559]"
                   />
+
                   <div>
-                    <p className="text-xs text-white/40">Address</p>
+                    <p className="text-xs text-white/40">
+                      Address
+                    </p>
+
                     <p className="mt-1 text-sm leading-7 text-white/75">
                       {siteConfig.contact.address}
                     </p>
@@ -159,6 +172,7 @@ export default function Footer() {
             <ArrowUpRight size={14} />
           </Link>
         </div>
+
       </div>
     </footer>
   );
