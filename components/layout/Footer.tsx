@@ -32,7 +32,7 @@ export default function Footer() {
               className="inline-flex"
             >
               <Image
-                src="/images/brand/moveera-logo-horizontal.png"
+                src="/brand/moveera-logo-horizontal.png"
                 alt="MOVEERA Limited - Moving Business Beyond Borders"
                 width={240}
                 height={75}
