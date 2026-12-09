@@ -10,6 +10,7 @@ import {
 
 import {
   navigationLinks,
+  trackingLink,
   siteConfig,
 } from "@/config/site";
 
@@ -70,6 +71,16 @@ export default function Footer() {
                   </Link>
                 </li>
               ))}
+
+              <li>
+                <Link
+                  href={trackingLink.href}
+                  className="inline-flex items-center gap-2 text-sm font-medium text-[#D7BC8B] transition-colors hover:text-white"
+                >
+                  {trackingLink.label}
+                  <ArrowUpRight size={14} />
+                </Link>
+              </li>
             </ul>
           </div>
 
@@ -80,6 +91,8 @@ export default function Footer() {
             </h3>
 
             <ul className="mt-7 space-y-6">
+
+              {/* Email */}
               {siteConfig.contact.email && (
                 <li className="flex items-start gap-4">
                   <Mail
@@ -102,6 +115,7 @@ export default function Footer() {
                 </li>
               )}
 
+              {/* Phone */}
               {siteConfig.contact.phone && (
                 <li className="flex items-start gap-4">
                   <Phone
@@ -124,6 +138,7 @@ export default function Footer() {
                 </li>
               )}
 
+              {/* Address */}
               {siteConfig.contact.address && (
                 <li className="flex items-start gap-4">
                   <MapPin
@@ -143,6 +158,7 @@ export default function Footer() {
                 </li>
               )}
 
+              {/* Contact Placeholder */}
               {!siteConfig.contact.email &&
                 !siteConfig.contact.phone &&
                 !siteConfig.contact.address && (
@@ -150,27 +166,48 @@ export default function Footer() {
                     Contact information will be updated after confirmation.
                   </li>
                 )}
+
             </ul>
           </div>
         </div>
 
         {/* Bottom Bar */}
-        <div className="flex flex-col gap-4 py-7 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-4 border-t border-white/10 py-7 sm:flex-row sm:items-center sm:justify-between">
+
+          {/* Copyright */}
           <p className="text-xs text-white/45">
             © {currentYear} {siteConfig.name}. All rights reserved.
           </p>
 
+          {/* Tagline */}
           <p className="text-xs font-medium tracking-wide text-white/60">
             Moving Business Beyond Borders.
           </p>
 
-          <Link
-            href="/contact"
-            className="inline-flex items-center gap-2 text-xs font-semibold text-[#D7BC8B] transition-colors hover:text-white"
-          >
-            Get in Touch
-            <ArrowUpRight size={14} />
-          </Link>
+          {/* Contact & Developer Credit */}
+          <div className="flex flex-col gap-3 sm:items-end">
+
+            <Link
+              href="/contact"
+              className="inline-flex items-center gap-2 text-xs font-semibold text-[#D7BC8B] transition-colors hover:text-white"
+            >
+              Get in Touch
+              <ArrowUpRight size={14} />
+            </Link>
+
+            <p className="text-xs text-white/40">
+              Developed by{" "}
+              <a
+                href="https://mohim-portfolio.netlify.app"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-[#D7BC8B] transition-colors hover:text-white"
+              >
+                MD Mohimul Alam
+              </a>
+            </p>
+
+          </div>
         </div>
 
       </div>
