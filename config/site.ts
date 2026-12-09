@@ -42,36 +42,22 @@ export const siteConfig = {
   },
 
   contact: contactDetails,
-
   social: socialLinks,
 } as const;
 
 export const navigationLinks = [
-  {
-    label: "Home",
-    href: "/",
-  },
-  {
-    label: "About Us",
-    href: "/about",
-  },
-  {
-    label: "Services",
-    href: "/services",
-  },
-  {
-    label: "How It Works",
-    href: "/how-it-works",
-  },
-  {
-    label: "Gallery",
-    href: "/gallery",
-  },
-  {
-    label: "Contact",
-    href: "/contact",
-  },
+  { label: "Home", href: "/" },
+  { label: "About Us", href: "/about" },
+  { label: "Services", href: "/services" },
+  { label: "How It Works", href: "/how-it-works" },
+  { label: "Gallery", href: "/gallery" },
+  { label: "Contact", href: "/contact" },
 ] as const;
+
+export const trackingLink = {
+  label: "Track Shipment",
+  href: "/track-shipment",
+} as const;
 
 export const primaryCTA = {
   label: "Request a Quote",

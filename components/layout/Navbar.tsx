@@ -5,11 +5,12 @@ import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X, ArrowUpRight } from "lucide-react";
+import { Menu, X, ArrowUpRight, PackageSearch } from "lucide-react";
 
 import {
   navigationLinks,
   primaryCTA,
+  trackingLink,
 } from "@/config/site";
 
 export default function Navbar() {
@@ -22,6 +23,8 @@ export default function Navbar() {
     if (href === "/") return pathname === "/";
     return pathname === href || pathname.startsWith(`${href}/`);
   };
+
+  const trackActive = isActive(trackingLink.href);
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-white/10 bg-[#102F46]">
@@ -48,7 +51,7 @@ export default function Navbar() {
           {/* Desktop Navigation */}
           <nav
             aria-label="Main navigation"
-            className="hidden items-center gap-5 lg:flex xl:gap-7"
+            className="hidden items-center gap-5 lg:flex xl:gap-6"
           >
             {navigationLinks.map((item) => {
               const active = isActive(item.href);
@@ -74,6 +77,20 @@ export default function Navbar() {
                 </Link>
               );
             })}
+
+            {/* Public Shipment Tracking */}
+            <Link
+              href={trackingLink.href}
+              aria-current={trackActive ? "page" : undefined}
+              className={`inline-flex items-center gap-2 rounded-md border px-3 py-2 text-[13px] font-semibold transition-colors ${
+                trackActive
+                  ? "border-brand-gold bg-brand-gold/10 text-brand-gold"
+                  : "border-white/20 text-white hover:border-brand-gold hover:text-brand-gold"
+              }`}
+            >
+              <PackageSearch size={16} />
+              {trackingLink.label}
+            </Link>
           </nav>
 
           {/* Desktop CTA */}
@@ -88,7 +105,9 @@ export default function Navbar() {
           {/* Mobile Menu Button */}
           <button
             type="button"
-            aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-label={
+              isOpen ? "Close navigation menu" : "Open navigation menu"
+            }
             aria-expanded={isOpen}
             aria-controls="mobile-navigation"
             onClick={() => setIsOpen((previous) => !previous)}
@@ -122,14 +141,26 @@ export default function Navbar() {
                     }`}
                   >
                     {item.label}
-
-                    {active && (
-                      <span className="size-1.5 rounded-full bg-brand-gold" />
-                    )}
                   </Link>
                 );
               })}
 
+              {/* Mobile Shipment Tracking */}
+              <Link
+                href={trackingLink.href}
+                onClick={closeMenu}
+                aria-current={trackActive ? "page" : undefined}
+                className={`mt-2 flex items-center gap-3 rounded-md border px-4 py-3.5 text-sm font-semibold transition-colors ${
+                  trackActive
+                    ? "border-brand-gold bg-white/10 text-brand-gold"
+                    : "border-white/20 text-white hover:border-brand-gold hover:text-brand-gold"
+                }`}
+              >
+                <PackageSearch size={18} />
+                {trackingLink.label}
+              </Link>
+
+              {/* Mobile CTA */}
               <Link
                 href={primaryCTA.href}
                 onClick={closeMenu}
