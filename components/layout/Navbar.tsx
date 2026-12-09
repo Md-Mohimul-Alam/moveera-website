@@ -24,7 +24,7 @@ export default function Navbar() {
   };
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-white/10 bg-transparent">
+    <header className="sticky top-0 z-50 w-full border-b border-white/10 bg-[#102F46]">
       <div className="page-container">
         <div className="flex h-[76px] items-center justify-between gap-6 md:h-20">
 
