@@ -24,7 +24,7 @@ export default function Navbar() {
   };
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-slate-200/80 bg-white/95 backdrop-blur-xl">
+    <header className="sticky top-0 z-50 w-full border-b border-white/10 bg-transparent">
       <div className="page-container">
         <div className="flex h-[76px] items-center justify-between gap-6 md:h-20">
 
@@ -60,8 +60,8 @@ export default function Navbar() {
                   aria-current={active ? "page" : undefined}
                   className={`relative py-3 text-[13px] font-semibold transition-colors duration-200 ${
                     active
-                      ? "text-brand-navy"
-                      : "text-slate-500 hover:text-brand-navy"
+                      ? "text-brand-gold"
+                      : "text-white/80 hover:text-brand-gold"
                   }`}
                 >
                   {item.label}
@@ -92,7 +92,7 @@ export default function Navbar() {
             aria-expanded={isOpen}
             aria-controls="mobile-navigation"
             onClick={() => setIsOpen((previous) => !previous)}
-            className="inline-flex size-11 items-center justify-center rounded-md border border-slate-200 text-brand-navy transition-colors hover:border-brand-gold hover:bg-brand-light lg:hidden"
+            className="inline-flex size-11 items-center justify-center rounded-md border border-white/20 text-white transition-colors hover:border-brand-gold hover:bg-white/10 lg:hidden"
           >
             {isOpen ? <X size={22} /> : <Menu size={22} />}
           </button>
@@ -103,7 +103,7 @@ export default function Navbar() {
           <nav
             id="mobile-navigation"
             aria-label="Mobile navigation"
-            className="border-t border-slate-200 py-5 lg:hidden"
+            className="border-t border-white/10 bg-[#102F46]/95 py-5 backdrop-blur-xl lg:hidden"
           >
             <div className="flex flex-col gap-1">
               {navigationLinks.map((item) => {
@@ -117,8 +117,8 @@ export default function Navbar() {
                     aria-current={active ? "page" : undefined}
                     className={`flex items-center justify-between rounded-md px-4 py-3.5 text-sm font-semibold transition-colors ${
                       active
-                        ? "bg-brand-light text-brand-navy"
-                        : "text-slate-600 hover:bg-brand-light hover:text-brand-navy"
+                        ? "bg-white/10 text-brand-gold"
+                        : "text-white/80 hover:bg-white/10 hover:text-brand-gold"
                     }`}
                   >
                     {item.label}
