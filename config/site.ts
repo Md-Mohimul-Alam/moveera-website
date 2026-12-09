@@ -32,8 +32,7 @@ export const siteConfig = {
   description:
     "Logistics and transportation solutions connecting China and Bangladesh.",
 
-  // Replace with the client's actual domain before launch.
-  url: process.env.NEXT_PUBLIC_SITE_URL || "https://moveera.com",
+  url: process.env.NEXT_PUBLIC_SITE_URL || "https://moveerabd.com",
 
   brand: {
     navy: "#153B56",
