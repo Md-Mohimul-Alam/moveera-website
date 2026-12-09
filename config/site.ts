@@ -13,14 +13,16 @@ type SiteSocial = {
 };
 
 const contactDetails: SiteContact = {
-  email: "",
-  phone: "",
+  email: "info@moveerabd.com",
+  phone: "01864-210111",
   whatsapp: "",
-  address: "",
+  address:
+    "House 04, Road 12, Nijunja 2, Dhaka, Dhaka, Bangladesh",
 };
 
 const socialLinks: SiteSocial = {
-  facebook: "",
+  facebook:
+    "https://www.facebook.com/share/1MbmuWYLz2/?mibextid=wwXIfr",
   linkedin: "",
   instagram: "",
 };
