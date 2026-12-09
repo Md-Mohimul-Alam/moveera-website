@@ -31,7 +31,7 @@ export default function ContactPage() {
           </p>
 
           <h1 className="mt-5 max-w-3xl font-heading text-4xl font-bold leading-tight md:text-6xl">
-            Let's Start a
+            Let&apos;s Start a
             <span className="block text-[#B99559]">
               Conversation.
             </span>
@@ -57,11 +57,11 @@ export default function ContactPage() {
               </p>
 
               <h2 className="mt-4 font-heading text-3xl font-bold text-[#153B56] md:text-4xl">
-                We're here to discuss your needs.
+                We&apos;re here to discuss your needs.
               </h2>
 
               <p className="mt-5 leading-8 text-slate-600">
-                Whether you're exploring China–Bangladesh
+                Whether you&apos;re exploring China–Bangladesh
                 transportation or domestic delivery, share
                 your requirements with our team.
               </p>

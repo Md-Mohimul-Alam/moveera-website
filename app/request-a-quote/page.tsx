@@ -6,8 +6,6 @@ import {
   CheckCircle2,
   Globe2,
   Package,
-  Plane,
-  Ship,
   Truck,
 } from "lucide-react";
 
@@ -29,7 +27,7 @@ export default function RequestAQuotePage() {
       <section className="bg-[#153B56] py-24 text-white md:py-28">
         <div className="page-container">
           <p className="text-xs font-bold uppercase tracking-[0.25em] text-[#B99559]">
-            Let's Get Started
+            Let&apos;s Get Started
           </p>
           <h1 className="mt-5 max-w-3xl font-heading text-4xl font-bold leading-tight md:text-6xl">
             Request a
@@ -51,7 +49,7 @@ export default function RequestAQuotePage() {
                 Your Shipment
               </p>
               <h2 className="mt-4 font-heading text-3xl font-bold leading-tight text-[#153B56] md:text-4xl">
-                Let's understand what you need to move.
+                Let&apos;s understand what you need to move.
               </h2>
               <p className="mt-6 leading-8 text-slate-600">
                 Every shipment is different. Providing accurate details

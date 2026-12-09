@@ -272,12 +272,12 @@ export default function AboutPage() {
             </p>
 
             <h2 className="mt-4 font-heading text-3xl font-bold text-white sm:text-4xl">
-              Let's Discuss Your Transportation Needs.
+              Let&apos;s Discuss Your Transportation Needs.
             </h2>
 
             <p className="mt-4 text-sm leading-7 text-white/70">
               Tell us about your shipment and destination.
-              Let's start with a conversation.
+              Let&apos;s start with a conversation.
             </p>
           </div>
 

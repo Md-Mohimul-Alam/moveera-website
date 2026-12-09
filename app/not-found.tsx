@@ -23,7 +23,7 @@ export default function NotFound() {
         </h2>
 
         <p className="mx-auto mt-4 max-w-md text-base leading-7 text-slate-500">
-          The page you're looking for may have moved, been removed,
+          The page you&apos;re looking for may have moved, been removed,
           or is temporarily unavailable.
         </p>
 

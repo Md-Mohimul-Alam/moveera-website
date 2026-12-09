@@ -7,7 +7,6 @@ import {
   ArrowRight,
   ArrowUpRight,
   CheckCircle2,
-  Clock3,
   Globe2,
   Package,
   PackageCheck,
