@@ -24,15 +24,20 @@ const benefits = [
 export default function RequestAQuotePage() {
   return (
     <>
+      {/* Hero Section */}
       <section className="bg-[#153B56] py-24 text-white md:py-28">
         <div className="page-container">
           <p className="text-xs font-bold uppercase tracking-[0.25em] text-[#B99559]">
-            Let&apos;s Get Started
+            Let's Get Started
           </p>
+
           <h1 className="mt-5 max-w-3xl font-heading text-4xl font-bold leading-tight md:text-6xl">
             Request a
-            <span className="block text-[#B99559]">Transportation Quote</span>
+            <span className="block text-[#B99559]">
+              Transportation Quote
+            </span>
           </h1>
+
           <p className="mt-7 max-w-2xl text-base leading-8 text-white/75 md:text-lg">
             Tell us about your shipment, origin, destination, and
             transportation requirements. Our team can review your inquiry
@@ -41,16 +46,21 @@ export default function RequestAQuotePage() {
         </div>
       </section>
 
+      {/* Quote Form Section */}
       <section className="section-padding bg-[#F4F6F8]">
         <div className="page-container">
           <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
+
+            {/* Information Sidebar */}
             <aside>
               <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#B99559]">
                 Your Shipment
               </p>
+
               <h2 className="mt-4 font-heading text-3xl font-bold leading-tight text-[#153B56] md:text-4xl">
-                Let&apos;s understand what you need to move.
+                Let's understand what you need to move.
               </h2>
+
               <p className="mt-6 leading-8 text-slate-600">
                 Every shipment is different. Providing accurate details
                 helps us understand your requirements before discussing
@@ -64,6 +74,7 @@ export default function RequestAQuotePage() {
                       size={20}
                       className="mt-0.5 shrink-0 text-[#B99559]"
                     />
+
                     <span className="text-sm leading-6 text-slate-600">
                       {benefit}
                     </span>
@@ -71,20 +82,27 @@ export default function RequestAQuotePage() {
                 ))}
               </div>
 
+              {/* Service Information */}
               <div className="mt-12 rounded-xl bg-[#153B56] p-7 text-white">
                 <Globe2 size={28} className="text-[#B99559]" />
+
                 <h3 className="mt-5 font-heading text-xl font-bold">
                   China to Bangladesh
                 </h3>
+
                 <p className="mt-3 text-sm leading-7 text-white/70">
                   Share your cross-border transportation requirements
                   and shipment details.
                 </p>
+
                 <div className="my-6 h-px bg-white/15" />
+
                 <Truck size={28} className="text-[#B99559]" />
+
                 <h3 className="mt-5 font-heading text-xl font-bold">
                   Domestic Delivery
                 </h3>
+
                 <p className="mt-3 text-sm leading-7 text-white/70">
                   Tell us your collection and delivery locations within
                   Bangladesh.
@@ -92,11 +110,13 @@ export default function RequestAQuotePage() {
               </div>
             </aside>
 
+            {/* Form Card */}
             <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm md:p-10">
               <div className="mb-8">
                 <h2 className="font-heading text-2xl font-bold text-[#153B56]">
                   Shipment Inquiry
                 </h2>
+
                 <p className="mt-2 text-sm leading-6 text-slate-500">
                   Complete the form below to share your requirements.
                 </p>
@@ -107,15 +127,39 @@ export default function RequestAQuotePage() {
                 method="POST"
                 className="space-y-7"
               >
+                {/* Honeypot: leave empty */}
+                <div
+                  aria-hidden="true"
+                  className="absolute -left-[9999px] h-px w-px overflow-hidden"
+                >
+                  <label htmlFor="website">
+                    Leave this field empty
+                  </label>
+
+                  <input
+                    id="website"
+                    name="website"
+                    type="text"
+                    tabIndex={-1}
+                    autoComplete="off"
+                  />
+                </div>
+
+                {/* Contact Information */}
                 <div>
                   <h3 className="mb-5 text-sm font-bold uppercase tracking-wider text-[#153B56]">
                     Contact Information
                   </h3>
+
                   <div className="grid gap-5 sm:grid-cols-2">
                     <div>
-                      <label htmlFor="name" className="mb-2 block text-sm font-semibold text-slate-700">
+                      <label
+                        htmlFor="name"
+                        className="mb-2 block text-sm font-semibold text-slate-700"
+                      >
                         Full Name *
                       </label>
+
                       <input
                         id="name"
                         name="name"
@@ -129,9 +173,13 @@ export default function RequestAQuotePage() {
                     </div>
 
                     <div>
-                      <label htmlFor="email" className="mb-2 block text-sm font-semibold text-slate-700">
+                      <label
+                        htmlFor="email"
+                        className="mb-2 block text-sm font-semibold text-slate-700"
+                      >
                         Email Address *
                       </label>
+
                       <input
                         id="email"
                         name="email"
@@ -145,9 +193,13 @@ export default function RequestAQuotePage() {
                     </div>
 
                     <div className="sm:col-span-2">
-                      <label htmlFor="phone" className="mb-2 block text-sm font-semibold text-slate-700">
+                      <label
+                        htmlFor="phone"
+                        className="mb-2 block text-sm font-semibold text-slate-700"
+                      >
                         Phone / WhatsApp *
                       </label>
+
                       <input
                         id="phone"
                         name="phone"
@@ -164,6 +216,7 @@ export default function RequestAQuotePage() {
 
                 <div className="h-px bg-slate-100" />
 
+                {/* Shipment Information */}
                 <div>
                   <h3 className="mb-5 text-sm font-bold uppercase tracking-wider text-[#153B56]">
                     Shipment Information
@@ -171,9 +224,13 @@ export default function RequestAQuotePage() {
 
                   <div className="grid gap-5 sm:grid-cols-2">
                     <div>
-                      <label htmlFor="origin" className="mb-2 block text-sm font-semibold text-slate-700">
+                      <label
+                        htmlFor="origin"
+                        className="mb-2 block text-sm font-semibold text-slate-700"
+                      >
                         Origin *
                       </label>
+
                       <input
                         id="origin"
                         name="origin"
@@ -186,9 +243,13 @@ export default function RequestAQuotePage() {
                     </div>
 
                     <div>
-                      <label htmlFor="destination" className="mb-2 block text-sm font-semibold text-slate-700">
+                      <label
+                        htmlFor="destination"
+                        className="mb-2 block text-sm font-semibold text-slate-700"
+                      >
                         Destination *
                       </label>
+
                       <input
                         id="destination"
                         name="destination"
@@ -201,9 +262,13 @@ export default function RequestAQuotePage() {
                     </div>
 
                     <div className="sm:col-span-2">
-                      <label htmlFor="shippingMethod" className="mb-2 block text-sm font-semibold text-slate-700">
+                      <label
+                        htmlFor="shippingMethod"
+                        className="mb-2 block text-sm font-semibold text-slate-700"
+                      >
                         Transportation Method *
                       </label>
+
                       <select
                         id="shippingMethod"
                         name="shippingMethod"
@@ -214,6 +279,7 @@ export default function RequestAQuotePage() {
                         <option value="" disabled>
                           Select a transportation method
                         </option>
+
                         <option value="Air">Air Freight</option>
                         <option value="Sea">Sea Freight</option>
                         <option value="Domestic">Domestic Delivery</option>
@@ -222,9 +288,13 @@ export default function RequestAQuotePage() {
                     </div>
 
                     <div className="sm:col-span-2">
-                      <label htmlFor="productDescription" className="mb-2 block text-sm font-semibold text-slate-700">
+                      <label
+                        htmlFor="productDescription"
+                        className="mb-2 block text-sm font-semibold text-slate-700"
+                      >
                         Product / Goods Description *
                       </label>
+
                       <textarea
                         id="productDescription"
                         name="productDescription"
@@ -237,9 +307,13 @@ export default function RequestAQuotePage() {
                     </div>
 
                     <div>
-                      <label htmlFor="weight" className="mb-2 block text-sm font-semibold text-slate-700">
+                      <label
+                        htmlFor="weight"
+                        className="mb-2 block text-sm font-semibold text-slate-700"
+                      >
                         Estimated Weight / Volume
                       </label>
+
                       <input
                         id="weight"
                         name="weight"
@@ -251,9 +325,13 @@ export default function RequestAQuotePage() {
                     </div>
 
                     <div>
-                      <label htmlFor="additionalInfo" className="mb-2 block text-sm font-semibold text-slate-700">
+                      <label
+                        htmlFor="additionalInfo"
+                        className="mb-2 block text-sm font-semibold text-slate-700"
+                      >
                         Additional Information
                       </label>
+
                       <input
                         id="additionalInfo"
                         name="additionalInfo"
@@ -266,15 +344,21 @@ export default function RequestAQuotePage() {
                   </div>
                 </div>
 
+                {/* Notice */}
                 <div className="flex items-start gap-3 rounded-md bg-[#F4F6F8] p-4">
-                  <Package size={19} className="mt-0.5 shrink-0 text-[#B99559]" />
+                  <Package
+                    size={19}
+                    className="mt-0.5 shrink-0 text-[#B99559]"
+                  />
+
                   <p className="text-xs leading-6 text-slate-500">
-                    Submitting this form sends your inquiry to MOVEERA for
-                    review. Transportation availability and arrangements
-                    must be confirmed by the team.
+                    Submitting this form sends your inquiry to MOVEERA
+                    for review. Transportation availability and
+                    arrangements must be confirmed by the team.
                   </p>
                 </div>
 
+                {/* Submit */}
                 <button
                   type="submit"
                   className="inline-flex w-full items-center justify-center gap-3 rounded-md bg-[#153B56] px-7 py-4 text-sm font-bold text-white transition-colors hover:bg-[#204e6d]"
@@ -289,6 +373,7 @@ export default function RequestAQuotePage() {
                 </p>
               </form>
 
+              {/* Contact Link */}
               <p className="mt-6 text-center text-sm text-slate-500">
                 Prefer to speak with us?{" "}
                 <Link
